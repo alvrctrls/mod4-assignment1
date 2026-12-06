@@ -59,13 +59,13 @@ def main():
     try:
         if authenticate_user(users_db):
             while True:  
-                boy_input = input("Enter your year of birth: ").strip()
-                if is_valid_year(boy_input, current_year):
-                    birth_year = int(boy_input)
+                yob_input = input("Enter your year of birth: ").strip()
+                if is_valid_year(yob_input, current_year):
+                    birth_year = int(yob_input)
                     break
                 else:
                     print("Invalid year, too old or too young.")
-                    log_error(f"Invalid year entered: {boy_input}")
+                    log_error(f"Invalid year entered: {yob_input}")
 
             age = calculate_age(birth_year, current_year)
             print(f"You are {age} years old.")
